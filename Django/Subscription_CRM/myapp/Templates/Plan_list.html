@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top:20px;">Choose Your Subscription Plan</h2>
+
+{% for plan in plans %}
+<div class="plan-box">
+    <h3>{{ plan.name }}</h3>
+    <p><b>Price:</b> ₹{{ plan.price }}</p>
+    <p><b>Type:</b> {{ plan.plan_type }}</p>
+    <p><b>Features:</b> {{ plan.features }}</p>
+
+    <a href="{% url 'subscribe' plan.id %}" class="subscribe-btn">Subscribe</a>
+</div>
+{% endfor %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.plan-box {
+    width: 300px;
+    padding: 20px;
+    margin: 20px;
+    border: 2px solid #444;
+    border-radius: 10px;
+    display: inline-block;
+    text-align: center;
+}
+.subscribe-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    background: blue;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+.subscribe-btn:hover {
+    background: darkblue;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top:20px;">Your Invoices</h2>
+
+<table>
+    <tr>
+        <th>Invoice No</th>
+        <th>Amount</th>
+        <th>Created On</th>
+        <th>Due Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for inv in invoices %}
+    <tr>
+        <td>{{ inv.invoice_no }}</td>
+        <td>{{ inv.amount }}</td>
+        <td>{{ inv.created_date|date:"M d, Y, h:i a" }}</td>
+        <td>{{ inv.due_date|date:"M d, Y" }}</td>
+        <td>{{ inv.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" style="text-align:center; padding:10px;">No invoices found.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #333;
+    text-align: center;
+}
+tr

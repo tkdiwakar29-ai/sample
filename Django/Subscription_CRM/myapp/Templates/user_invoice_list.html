@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top:20px;">My Invoices</h2>
+
+<table>
+    <tr>
+        <th>Invoice No</th>
+        <th>Subscription</th>
+        <th>Amount</th>
+        <th>Created Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for inv in invoices %}
+    <tr>
+        <td>{{ inv.invoice_no }}</td>
+        <td>{{ inv.subscription.user.username }} - {{ inv.subscription.plan.name }}</td>
+        <td>{{ inv.amount }}</td>
+        <td>{{ inv.created_date|date:"M d, Y, h:i a" }}</td>
+        <td>{{ inv.due_date|date:"M d, Y" }}</td>
+        <td>{{ inv.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" style="text-align:center;">No invoices found.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+table {
+    width: 95%;
+    margin: 40px auto;
+    border-collapse: collapse;
+    background: #1e1e1e;
+}
+th {
+    background: #2b2b2b;
+    padding: 12px;
+    text-align: left;
+    font-size: 15px;
+    color: #fff;
+}
+td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    color: #fff;
+}
+tr:hover {
+    background: #242424;
+}
+</style>
+{% endblock %}
